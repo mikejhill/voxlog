@@ -132,3 +132,20 @@ jobs:
           mkdir -p /tmp/fdroid/metadata /tmp/fdroid/config && cp fdroid/*.yml /tmp/fdroid/metadata/
           curl -sfL https://gitlab.com/fdroid/fdroiddata/-/raw/master/config/categories.yml | grep -v "^  icon:" > /tmp/fdroid/config/categories.yml
           cd /tmp/fdroid && fdroid lint com.mikejhill.voxlog
+
+  # The one check the default branch requires.
+  # Only the benchmark job may be skipped: it runs on a PR only with the performance label.
+  ci-pass:
+    name: ci-pass
+    if: always()
+    needs: [check, instrumented, benchmark, reproducible-build, guards]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Check every job
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq 'map_values(.result)' <<< "$RESULTS"
+          jq -e 'to_entries | all(.[]; .value.result == "success" or (.key == "benchmark" and .value.result == "skipped"))' <<< "$RESULTS"
