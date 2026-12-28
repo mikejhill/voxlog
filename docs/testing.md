@@ -1,6 +1,7 @@
 # Testing and quality gates
 
-Every gate below runs in CI (`.github/workflows/ci.yml`) and must pass before merging.
+Every gate below runs in CI (`.github/workflows/ci.yml`) and must pass before merging:
+the `ci-pass` job combines them into the one check `main` requires.
 
 CodeQL runs separately in `.github/workflows/codeql.yml` for GitHub Actions, C/C++, Python,
 and Java/Kotlin. The Java/Kotlin scan checks out the whisper.cpp submodule recursively,
