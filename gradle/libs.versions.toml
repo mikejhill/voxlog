@@ -49,7 +49,7 @@ uiautomator = "2.4.0"
 
 # Quality
 composeRulesDetekt = "0.6.7"
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.8"
 dokka = "2.2.0"
 kover = "0.9.11"
 ktlint = "1.8.0"
