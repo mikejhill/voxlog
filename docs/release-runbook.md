@@ -79,18 +79,27 @@ After the merge, F-Droid's `checkupdates` bot picks up new `v*` tags automatical
 3. **Write the changelog** in the created `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`
    (≤ 500 characters, user-facing).
 4. **Refresh store screenshots** if the UI changed: `./gradlew :voxlog-app:generateStoreScreenshots`.
-5. **Commit**, then tag and push:
+5. **Merge the version bump into `main`** through a pull request. The tag must point at that
+   merge commit, not at a later one: the release accepts only `main`'s CI run on exactly the
+   tagged commit. Then tag it and push the tag:
 
    ```bash
-   git tag -s v1.2.3 -m "VoxLog 1.2.3"
+   git switch main && git pull --ff-only
+   ```
+
+   ```bash
+   git tag -s v1.2.3 <merge commit> -m "VoxLog 1.2.3"
    ```
 
    ```bash
    git push origin v1.2.3
    ```
 
-6. **Watch the workflows**: `release.yml` (build, sign, verify reproducibility, GitHub Release) then
+6. **Watch the workflows**: `release.yml` (wait for `main`'s CI run on the tagged commit, build, sign, verify reproducibility, GitHub Release) then
    `fdroid-repo.yml` (update the self-hosted repo).
+   The release stops unless CI passed on that exact commit. If CI failed for a temporary
+   reason, rerun its failed jobs, then the release's. If the commit has no CI run, start
+   one with `gh workflow run ci.yml --ref v1.2.3`, then rerun the release's failed jobs.
 7. **Verify**:
    - The GitHub Release has `voxlog-<version>.apk` and its `.sha256`.
    - The self-hosted repo index shows the new version (F-Droid client → refresh).

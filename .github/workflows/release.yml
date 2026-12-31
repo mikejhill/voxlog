@@ -8,8 +8,19 @@ permissions:
   contents: read
 
 jobs:
+  # Nothing is built or published until CI has passed on exactly this commit. The
+  # push to main already started that run.
+  require-ci:
+    name: CI
+    uses: mikejhill/workflows/.github/workflows/require-ci.yml@9ca144c4dd81da731d04e48ae1155753c721945a # v1.2.0
+    with:
+      timeout-minutes: 150 # above CI's longest job (90) plus time in the runner queue
+    permissions:
+      actions: read
+
   release:
     name: Build, verify and publish a signed release
+    needs: require-ci
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
