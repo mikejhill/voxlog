@@ -80,15 +80,15 @@ After the merge, F-Droid's `checkupdates` bot picks up new `v*` tags automatical
    (≤ 500 characters, user-facing).
 4. **Refresh store screenshots** if the UI changed: `./gradlew :voxlog-app:generateStoreScreenshots`.
 5. **Merge the version bump into `main`** through a pull request. The tag must point at that
-   merge commit: the release accepts only `main`'s CI run on exactly the tagged commit. Then
-   tag it and push the tag:
+   merge commit, not at a later one: the release accepts only `main`'s CI run on exactly the
+   tagged commit. Then tag it and push the tag:
 
    ```bash
    git switch main && git pull --ff-only
    ```
 
    ```bash
-   git tag -s v1.2.3 -m "VoxLog 1.2.3"
+   git tag -s v1.2.3 <merge commit> -m "VoxLog 1.2.3"
    ```
 
    ```bash
