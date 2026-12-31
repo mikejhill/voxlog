@@ -89,8 +89,11 @@ After the merge, F-Droid's `checkupdates` bot picks up new `v*` tags automatical
    git push origin v1.2.3
    ```
 
-6. **Watch the workflows**: `release.yml` (build, sign, verify reproducibility, GitHub Release) then
+6. **Watch the workflows**: `release.yml` (wait for `main`'s CI run on the tagged commit, build, sign, verify reproducibility, GitHub Release) then
    `fdroid-repo.yml` (update the self-hosted repo).
+   The release stops unless CI passed on that exact commit. If CI failed for a passing
+   reason, rerun its failed jobs, then the release's. If the commit has no CI run, start
+   one with `gh workflow run ci.yml --ref v1.2.3`.
 7. **Verify**:
    - The GitHub Release has `voxlog-<version>.apk` and its `.sha256`.
    - The self-hosted repo index shows the new version (F-Droid client → refresh).
